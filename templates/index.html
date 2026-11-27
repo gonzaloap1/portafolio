@@ -429,25 +429,27 @@
       </div>
 
       <!-- Gamer Programmer Setup (Animated Illustration) -->
-      <div class="lg:col-span-5 flex justify-center">
-        <div class="relative w-full max-w-lg aspect-square sm:aspect-[4/3] glass-panel glow-border rounded-3xl p-6 flex flex-col justify-between overflow-hidden shadow-2xl">
+      <div class="lg:col-span-5 flex justify-center w-full">
+        <div class="relative w-full max-w-lg glass-panel glow-border rounded-3xl p-4 sm:p-6 flex flex-col justify-between shadow-2xl">
           
           <!-- Top Window Bar -->
-          <div class="flex items-center justify-between pb-3 border-b border-white/10">
-            <div class="flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
-              <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
-              <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
-              <span class="text-xs font-mono text-slate-400 pl-2">gonzalo@station:~/workspace</span>
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+            <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+              <div class="flex items-center gap-1 sm:gap-1.5 flex-shrink-0">
+                <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-rose-500/80"></span>
+                <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-amber-500/80"></span>
+                <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-emerald-500/80"></span>
+              </div>
+              <span class="text-[11px] sm:text-xs font-mono text-slate-400 truncate pl-1">gonzalo@station:~/workspace</span>
             </div>
-            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-              ⚡ LIVE CODING
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex-shrink-0 whitespace-nowrap">
+              ⚡ LIVE
             </span>
           </div>
 
           <!-- Animated SVG Gamer Setup -->
-          <div class="relative my-auto flex items-center justify-center py-4">
-            <svg viewBox="0 0 500 320" class="w-full h-auto max-h-64 select-none drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+          <div class="relative flex items-center justify-center py-3 sm:py-5 w-full">
+            <svg viewBox="0 0 500 320" class="w-full h-auto max-h-52 sm:max-h-64 select-none drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#06b6d4" />
@@ -573,13 +575,13 @@
           </div>
 
           <!-- Live Terminal Output Bar -->
-          <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-400">
-            <span class="flex items-center gap-2">
-              <i data-lucide="cpu" class="w-4 h-4 text-cyan-400"></i>
-              <span>C++ • Python • React • PostgreSQL • Supabase</span>
-            </span>
-            <span class="text-emerald-400 font-semibold flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-mono text-slate-400">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <i data-lucide="cpu" class="w-3.5 h-3.5 text-cyan-400 flex-shrink-0"></i>
+              <span class="text-slate-300">C++ • Python • React • PostgreSQL</span>
+            </div>
+            <span class="text-emerald-400 font-semibold flex items-center gap-1 flex-shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
               ONLINE
             </span>
           </div>
