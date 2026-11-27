@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gonzalo Pérez | Full Stack & Software Developer</title>
+  <meta name="description" content="Gonzalo Pérez - Desarrollador Full Stack con experiencia en C++, Python, Java, JavaScript, TypeScript, C#, PostgreSQL, MariaDB, Supabase y optimización de software.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+
+  <!-- Google Fonts con swap para máxima velocidad de carga -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            dark: {
+              bg: '#080a11',
+              surface: '#0f1422',
+              card: 'rgba(16, 23, 41, 0.75)',
+              border: 'rgba(255, 255, 255, 0.08)'
+            },
+            rgb: {
+              cyan: '#06b6d4',
+              violet: '#8b5cf6',
+              indigo: '#6366f1',
+              emerald: '#10b981',
+              pink: '#ec4899',
+              amber: '#f59e0b'
+            }
+          },
+          animation: {
+            'spin-slow': 'spin 12s linear infinite',
+            'float': 'float 5s ease-in-out infinite',
+            'wiggle': 'wiggle 1s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' }
+            },
+            wiggle: {
+              '0%, 100%': { transform: 'rotate(-3deg)' },
+              '50%': { transform: 'rotate(3deg)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      background-color: #080a11;
+      color: #e2e8f0;
+      overflow-x: hidden;
+      contain: paint;
+    }
+
+    /* Background Canvas optimizado con aceleración por hardware */
+    #tech-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.7;
+      transform: translateZ(0);
+      will-change: contents;
+    }
+
+    .glass-panel {
+      background: rgba(15, 20, 34, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      transform: translateZ(0);
+    }
+
+    .glass-panel:hover {
+      border-color: rgba(99, 102, 241, 0.4);
+      box-shadow: 0 16px 35px -10px rgba(99, 102, 241, 0.2);
+    }
+
+    .neon-text-gradient {
+      background: linear-gradient(135deg, #a5b4fc 0%, #38bdf8 50%, #c084fc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glow-border {
+      position: relative;
+    }
+    .glow-border::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.5), rgba(6, 182, 212, 0.3), rgba(168, 85, 247, 0.2));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Gamer RGB Fan Rotation con aceleración GPU */
+    @keyframes fanSpin {
+      100% { transform: rotate(360deg); }
+    }
+    .rgb-fan {
+      transform-origin: center;
+      animation: fanSpin 2.5s linear infinite;
+      will-change: transform;
+    }
+
+    /* MINI INFORMÁTICO (Companion Mascot) */
+    #mini-dev-companion {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 76px;
+      height: 76px;
+      pointer-events: none; /* No bloquea clics alrededor */
+      z-index: 60;
+      transform: translate3d(-100px, -100px, 0);
+      will-change: transform;
+      user-select: none;
+    }
+
+    #companion-avatar {
+      pointer-events: auto; /* Solo el avatar recibe clics */
+      cursor: pointer;
+      will-change: transform;
+    }
+
+    .companion-bubble {
+      position: absolute;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #f1f5f9;
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-family: "JetBrains Mono", monospace;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px -4px rgba(6, 182, 212, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    .companion-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px 6px 0;
+      border-style: solid;
+      border-color: rgba(15, 23, 42, 0.94) transparent;
+      display: block;
+      width: 0;
+    }
+
+    .companion-bubble.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    .spin-flip {
+      animation: companionFlip 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes companionFlip {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.25) rotate(360deg); }
+      100% { transform: scale(1) rotate(720deg); }
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-indigo-500 selection:text-white flex flex-col justify-between">
+
+  <!-- Interactive Background Canvas (Matrix particles, tech code lines & flying rockets) -->
+  <canvas id="tech-canvas"></canvas>
+
+  <!-- Ambient Background Glows con optimización GPU -->
+  <div class="fixed top-[-10%] left-[-5%] w-[500px] h-[500px] bg-indigo-600/15 rounded-full blur-[140px] pointer-events-none z-0 transform translate-z-0"></div>
+  <div class="fixed top-[40%] right-[-5%] w-[450px] h-[450px] bg-cyan-600/10 rounded-full blur-[150px] pointer-events-none z-0 transform translate-z-0"></div>
+  <div class="fixed bottom-[-10%] left-[25%] w-[400px] h-[400px] bg-purple-600/12 rounded-full blur-[130px] pointer-events-none z-0 transform translate-z-0"></div>
+
+  <!-- MINI INFORMÁTICO COMPANION (Mascota interactiva que te persigue por la pantalla) -->
+  <div id="mini-dev-companion" aria-label="Mascota interactiva">
+    <div id="companion-bubble" class="companion-bubble">¡Hola! Soy tu copiloto informático 🚀</div>
+    
+    <!-- SVG del Mini Informático -->
+    <div id="companion-avatar" class="w-full h-full relative animate-float" title="¡Haz clic en mí!">
+      <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_8px_16px_rgba(6,182,212,0.45)]">
+        <defs>
+          <linearGradient id="suitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8" />
+            <stop offset="100%" stop-color="#6366f1" />
+          </linearGradient>
+          <linearGradient id="visorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0f172a" />
+            <stop offset="100%" stop-color="#1e293b" />
+          </linearGradient>
+          <filter id="miniGlow">
+            <feGaussianBlur stdDeviation="2" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Propulsor / Aura mágica -->
+        <ellipse cx="50" cy="86" rx="14" ry="5" fill="#06b6d4" opacity="0.6" filter="url(#miniGlow)">
+          <animate attributeName="rx" values="14;18;14" dur="0.8s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.6;0.9;0.6" dur="0.8s" repeatCount="indefinite" />
+        </ellipse>
+        <polygon points="44,84 56,84 50,96" fill="#f59e0b" opacity="0.8">
+          <animate attributeName="points" values="44,84 56,84 50,96; 43,84 57,84 50,102; 44,84 56,84 50,96" dur="0.4s" repeatCount="indefinite" />
+        </polygon>
+
+        <!-- Mochila / Jetpack Tech -->
+        <rect x="26" y="42" width="48" height="26" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+        <circle cx="34" cy="55" r="3" fill="#10b981" />
+        <circle cx="66" cy="55" r="3" fill="#ec4899" />
+
+        <!-- Cuerpo del Mini Dev -->
+        <rect x="34" y="45" width="32" height="32" rx="10" fill="url(#suitGrad)" stroke="#ffffff" stroke-width="1.5" />
+        
+        <!-- Cabeza / Casco -->
+        <circle cx="50" cy="34" r="22" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+        
+        <!-- Visor Gamer RGB -->
+        <rect x="36" y="24" width="28" height="15" rx="5" fill="url(#visorGrad)" stroke="#06b6d4" stroke-width="1.5" />
+        <!-- Ojos / Código en el visor -->
+        <circle cx="43" cy="31" r="2.5" fill="#38bdf8">
+          <animate attributeName="opacity" values="1;1;0;1;1" dur="3s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="57" cy="31" r="2.5" fill="#38bdf8">
+          <animate attributeName="opacity" values="1;1;0;1;1" dur="3s" repeatCount="indefinite" />
+        </circle>
+        <!-- Reflejo neón -->
+        <line x1="39" y1="27" x2="48" y2="27" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity="0.7" />
+
+        <!-- Audífonos Gamer laterales -->
+        <rect x="25" y="27" width="5" height="14" rx="2" fill="#ec4899" filter="url(#miniGlow)" />
+        <rect x="70" y="27" width="5" height="14" rx="2" fill="#ec4899" filter="url(#miniGlow)" />
+        <path d="M28,27 C28,14 72,14 72,27" fill="none" stroke="#ec4899" stroke-width="2" />
+
+        <!-- Mini Laptop sostenida con las manitas -->
+        <polygon points="38,68 62,68 66,75 34,75" fill="#090d16" stroke="#475569" stroke-width="1" />
+        <rect x="39" y="56" width="22" height="13" rx="2" fill="#0284c7" stroke="#38bdf8" stroke-width="1" />
+        <text x="44" y="65" fill="#ffffff" font-size="6" font-family="monospace">&lt;/&gt;</text>
+        <!-- Manos -->
+        <circle cx="36" cy="69" r="3.5" fill="#f8fafc" />
+        <circle cx="64" cy="69" r="3.5" fill="#f8fafc" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-[#080a11]/85 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 h-18 py-3 flex items-center justify-between">
+      
+      <!-- Logo / Identidad -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-cyan-400 group-hover:scale-105 group-hover:border-cyan-400 transition-all shadow-sm">
+          <i data-lucide="terminal" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="font-extrabold text-base tracking-wide text-white group-hover:text-cyan-300 transition-colors flex items-center gap-1.5">
+            <span>Gonzalo Pérez</span>
+            <span class="text-xs font-mono px-1.5 py-0.5 rounded bg-white/5 text-indigo-300 border border-white/10 hidden sm:inline">dev</span>
+          </div>
+          <div class="text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Full Stack Developer & Algoritmos
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#sobre-mi" class="hover:text-cyan-400 transition-colors">Sobre Mí</a>
+        <a href="#fullstack" class="hover:text-cyan-400 transition-colors">Full Stack</a>
+        <a href="#habilidades" class="hover:text-cyan-400 transition-colors">Lenguajes & BD</a>
+        <a href="#proyectos" class="hover:text-cyan-400 transition-colors">Proyectos</a>
+        <a href="#contacto" class="hover:text-cyan-400 transition-colors">Contacto</a>
+      </nav>
+
+      <!-- Action Button -->
+      <div class="flex items-center gap-3">
+        <button id="launch-rocket-btn" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-xs font-mono transition-all hover:border-cyan-400" title="¡Lanzar un cohete!">
+          <span>🚀 Lanzar Cohete</span>
+        </button>
+
+        <a href="{{ data.profile.github_url }}" target="_blank" rel="noopener noreferrer" 
+           class="flex items-center gap-2 text-xs font-semibold px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition-all hover:border-indigo-400/50">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>GitHub</span>
+          <i data-lucide="external-link" class="w-3 h-3 opacity-60"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 pt-28 max-w-7xl mx-auto px-6 space-y-24">
+
+    <!-- HERO SECTION: Gonzalo Pérez + "Y este soy yo" + Setup Gamer -->
+    <section class="py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Text Side -->
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-xs font-mono font-semibold text-indigo-300">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+          <span>Ingeniería de Software & Soluciones Reales</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white">
+          Gonzalo Pérez <br>
+          <span class="neon-text-gradient font-black">Y este soy yo.</span>
+        </h1>
+
+        <p class="text-lg text-slate-300 font-normal leading-relaxed max-w-2xl">
+          Especialista en <strong class="text-white font-semibold">Desarrollo Full Stack</strong>. 
+          Combino arquitectura de software de alto rendimiento con interfaces modernas y reactivas: 
+          <span class="text-cyan-300 font-medium">Frontend ágil</span>, 
+          <span class="text-indigo-300 font-medium">Backend escalable</span>, 
+          <span class="text-emerald-300 font-medium">Bases de Datos relacionales</span> y 
+          <span class="text-purple-300 font-medium">Optimización matemática</span>.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+          <a href="#proyectos" class="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 hover:opacity-95 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all hover:scale-[1.02]">
+            <i data-lucide="code-2" class="w-4 h-4"></i>
+            <span>Ver Lo Que He Construido</span>
+          </a>
+
+          <a href="#contacto" class="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-semibold text-sm transition-all hover:border-cyan-500/50 hover:scale-[1.02]">
+            <i data-lucide="mail" class="w-4 h-4 text-cyan-400"></i>
+            <span>Contactar Directamente</span>
+          </a>
+
+          <a href="{{ data.profile.github_url }}" target="_blank" rel="noopener noreferrer" 
+             class="flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 font-medium text-sm transition-all">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <span>@{{ data.profile.github_user }}</span>
+          </a>
+        </div>
+
+        <!-- Quick Highlights -->
+        <div class="pt-6 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 gap-4 text-left">
+          <div class="p-3 rounded-xl bg-white/[0.02] border border-white/5">
+            <div class="text-xs font-mono text-cyan-400 uppercase">Frontend</div>
+            <div class="text-sm font-bold text-white mt-0.5">React 18 & JS/TS</div>
+          </div>
+          <div class="p-3 rounded-xl bg-white/[0.02] border border-white/5">
+            <div class="text-xs font-mono text-indigo-400 uppercase">Backend</div>
+            <div class="text-sm font-bold text-white mt-0.5">Python, Flask & C++</div>
+          </div>
+          <div class="p-3 rounded-xl bg-white/[0.02] border border-white/5 col-span-2 sm:col-span-1">
+            <div class="text-xs font-mono text-emerald-400 uppercase">Databases</div>
+            <div class="text-sm font-bold text-white mt-0.5">PostgreSQL & MariaDB</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gamer Programmer Setup (Animated Illustration) -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative w-full max-w-lg aspect-square sm:aspect-[4/3] glass-panel glow-border rounded-3xl p-6 flex flex-col justify-between overflow-hidden shadow-2xl">
+          
+          <!-- Top Window Bar -->
+          <div class="flex items-center justify-between pb-3 border-b border-white/10">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+              <span class="text-xs font-mono text-slate-400 pl-2">gonzalo@station:~/workspace</span>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+              ⚡ LIVE CODING
+            </span>
+          </div>
+
+          <!-- Animated SVG Gamer Setup -->
+          <div class="relative my-auto flex items-center justify-center py-4">
+            <svg viewBox="0 0 500 320" class="w-full h-auto max-h-64 select-none drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#06b6d4" />
+                  <stop offset="100%" stop-color="#3b82f6" />
+                </linearGradient>
+                <linearGradient id="neonViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8b5cf6" />
+                  <stop offset="100%" stop-color="#ec4899" />
+                </linearGradient>
+                <linearGradient id="rgbTowerGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.9"/>
+                  <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#ec4899" stop-opacity="0.9"/>
+                </linearGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                  <feMerge>
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Ambient Desk Glow -->
+              <ellipse cx="250" cy="270" rx="200" ry="25" fill="#6366f1" opacity="0.18" filter="url(#glow)"/>
+
+              <!-- Gamer Desk Surface -->
+              <polygon points="50,260 450,260 490,290 10,290" fill="#131929" stroke="#1f293d" stroke-width="2"/>
+              <line x1="10" y1="290" x2="490" y2="290" stroke="#06b6d4" stroke-width="2" opacity="0.75" filter="url(#glow)"/>
+
+              <!-- Dual Monitors -->
+              <!-- Left Monitor (Code Editor with live lines) -->
+              <rect x="75" y="80" width="160" height="110" rx="8" fill="#0d111d" stroke="#334155" stroke-width="2"/>
+              <rect x="80" y="85" width="150" height="100" rx="4" fill="#0a0d16"/>
+              
+              <!-- Code Lines inside Left Monitor -->
+              <line x1="88" y1="96" x2="140" y2="96" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="145" y1="96" x2="180" y2="96" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="95" y1="108" x2="175" y2="108" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+              <line x1="95" y1="118" x2="210" y2="118" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+              <line x1="105" y1="128" x2="190" y2="128" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+              <line x1="105" y1="138" x2="160" y2="138" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+              <line x1="95" y1="148" x2="150" y2="148" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"/>
+              <line x1="88" y1="158" x2="130" y2="158" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+              <rect x="135" y="155" width="4" height="7" fill="#06b6d4">
+                <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+              </rect>
+              <!-- Left Stand -->
+              <rect x="148" y="190" width="14" height="40" fill="#1e293b"/>
+              <polygon points="130,230 180,230 190,236 120,236" fill="#0f172a"/>
+
+              <!-- Right Monitor (Simplex / Matrix Graph) -->
+              <rect x="245" y="75" width="160" height="110" rx="8" fill="#0d111d" stroke="#334155" stroke-width="2"/>
+              <rect x="250" y="80" width="150" height="100" rx="4" fill="#0a0d16"/>
+              <!-- Matrix / Math Visualization Graphic -->
+              <path d="M265,160 L290,130 L320,145 L350,105 L385,120" fill="none" stroke="url(#neonCyan)" stroke-width="3" filter="url(#glow)"/>
+              <circle cx="290" cy="130" r="3.5" fill="#38bdf8"/>
+              <circle cx="320" cy="145" r="3.5" fill="#8b5cf6"/>
+              <circle cx="350" cy="105" r="4" fill="#06b6d4"/>
+              <text x="265" y="98" fill="#64748b" font-family="monospace" font-size="8">simplex_matrix.py</text>
+              <line x1="265" y1="170" x2="385" y2="170" stroke="#1e293b" stroke-width="1"/>
+              <!-- Right Stand -->
+              <rect x="318" y="185" width="14" height="45" fill="#1e293b"/>
+              <polygon points="300,230 350,230 360,236 290,236" fill="#0f172a"/>
+
+              <!-- PC Gamer Tower (Right Side) -->
+              <rect x="415" y="125" width="60" height="120" rx="6" fill="#0a0e1a" stroke="url(#rgbTowerGlow)" stroke-width="2"/>
+              <!-- Glass side panel -->
+              <rect x="420" y="132" width="50" height="105" rx="4" fill="#070a13" opacity="0.9"/>
+              <!-- RGB Water Cooling / Fans -->
+              <g transform="translate(445, 160)">
+                <circle cx="0" cy="0" r="14" fill="#111827" stroke="#38bdf8" stroke-width="1.5" filter="url(#glow)"/>
+                <g class="rgb-fan">
+                  <path d="M0,0 L0,-12 A12,12 0 0,1 10,-6 Z" fill="#06b6d4" opacity="0.85"/>
+                  <path d="M0,0 L12,0 A12,12 0 0,1 6,10 Z" fill="#8b5cf6" opacity="0.85"/>
+                  <path d="M0,0 L-6,10 A12,12 0 0,1 -12,0 Z" fill="#ec4899" opacity="0.85"/>
+                </g>
+                <circle cx="0" cy="0" r="3" fill="#ffffff"/>
+              </g>
+
+              <g transform="translate(445, 205)">
+                <circle cx="0" cy="0" r="14" fill="#111827" stroke="#8b5cf6" stroke-width="1.5" filter="url(#glow)"/>
+                <g class="rgb-fan">
+                  <path d="M0,0 L0,-12 A12,12 0 0,1 10,-6 Z" fill="#8b5cf6" opacity="0.85"/>
+                  <path d="M0,0 L12,0 A12,12 0 0,1 6,10 Z" fill="#ec4899" opacity="0.85"/>
+                  <path d="M0,0 L-6,10 A12,12 0 0,1 -12,0 Z" fill="#06b6d4" opacity="0.85"/>
+                </g>
+                <circle cx="0" cy="0" r="3" fill="#ffffff"/>
+              </g>
+
+              <!-- Mechanical RGB Keyboard -->
+              <polygon points="150,250 280,250 295,268 135,268" fill="#0b0f19" stroke="#334155" stroke-width="1.5"/>
+              <line x1="140" y1="266" x2="290" y2="266" stroke="#06b6d4" stroke-width="2" filter="url(#glow)"/>
+              <!-- Glowing Key rows -->
+              <line x1="155" y1="254" x2="275" y2="254" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="4,2"/>
+              <line x1="150" y1="260" x2="280" y2="260" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,2"/>
+
+              <!-- Gamer Mouse & RGB Mousepad -->
+              <rect x="305" y="246" width="60" height="26" rx="4" fill="#0b0f19" stroke="#8b5cf6" stroke-width="1" filter="url(#glow)"/>
+              <ellipse cx="335" cy="258" rx="8" ry="11" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+              <line x1="335" y1="250" x2="335" y2="255" stroke="#ec4899" stroke-width="1.5"/>
+
+              <!-- Programmer Silhouette at the Desk -->
+              <g opacity="0.92">
+                <!-- Back / Chair -->
+                <ellipse cx="220" cy="275" rx="26" ry="14" fill="#0c111e"/>
+                <!-- Torso -->
+                <path d="M195,285 Q220,240 245,285 Z" fill="#111827"/>
+                <!-- Head & Headset -->
+                <ellipse cx="220" cy="225" rx="15" ry="18" fill="#182235"/>
+                <!-- RGB Headset -->
+                <path d="M202,225 C202,205 238,205 238,225" fill="none" stroke="#06b6d4" stroke-width="3" filter="url(#glow)"/>
+                <ellipse cx="204" cy="227" rx="3" ry="6" fill="#8b5cf6"/>
+                <ellipse cx="236" cy="227" rx="3" ry="6" fill="#8b5cf6"/>
+              </g>
+
+              <!-- Coffee Mug with Steam -->
+              <rect x="100" y="245" width="14" height="16" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+              <path d="M106,242 Q103,235 106,230" fill="none" stroke="#94a3b8" stroke-width="1.5" opacity="0.6">
+                <animate attributeName="d" values="M106,242 Q103,235 106,230; M106,242 Q109,235 106,230; M106,242 Q103,235 106,230" dur="2s" repeatCount="indefinite"/>
+              </path>
+            </svg>
+          </div>
+
+          <!-- Live Terminal Output Bar -->
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-400">
+            <span class="flex items-center gap-2">
+              <i data-lucide="cpu" class="w-4 h-4 text-cyan-400"></i>
+              <span>C++ • Python • React • PostgreSQL • Supabase</span>
+            </span>
+            <span class="text-emerald-400 font-semibold flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              ONLINE
+            </span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SOBRE MÍ (Título Natural & Cálido) -->
+    <section id="sobre-mi" class="py-6">
+      <div class="glass-panel glow-border rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row gap-8 items-start">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center text-white flex-shrink-0 shadow-lg shadow-cyan-500/25">
+            <i data-lucide="sparkles" class="w-7 h-7"></i>
+          </div>
+          <div class="space-y-4">
+            <span class="text-xs font-mono uppercase tracking-widest text-cyan-400 font-semibold">Un poco sobre mí</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Quién soy y cómo construyo software</h2>
+            
+            <p class="text-slate-300 leading-relaxed text-base sm:text-lg">
+              {{ data.profile.bio }}
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 text-sm">
+              <div class="p-4 rounded-xl bg-slate-900/60 border border-white/5 space-y-1">
+                <div class="font-bold text-white flex items-center gap-2">
+                  <i data-lucide="layers" class="w-4 h-4 text-cyan-400"></i>
+                  <span>Visión de Extremo a Extremo</span>
+                </div>
+                <p class="text-xs text-slate-400">Diseño que atrapa visualmente conectado con una arquitectura de servidor sólida.</p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-900/60 border border-white/5 space-y-1">
+                <div class="font-bold text-white flex items-center gap-2">
+                  <i data-lucide="calculator" class="w-4 h-4 text-indigo-400"></i>
+                  <span>Lógica y Matemáticas</span>
+                </div>
+                <p class="text-xs text-slate-400">Algoritmos de optimización, programación lineal y resolución analítica de problemas.</p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-900/60 border border-white/5 space-y-1">
+                <div class="font-bold text-white flex items-center gap-2">
+                  <i data-lucide="database" class="w-4 h-4 text-emerald-400"></i>
+                  <span>Datos Confiables</span>
+                </div>
+                <p class="text-xs text-slate-400">Estructuras relacionales optimizadas, seguridad de datos y sincronización en la nube.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: EXPERIENCIA FULL STACK (FRONTEND, BACKEND, BASES DE DATOS) -->
+    <section id="fullstack" class="py-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-mono uppercase tracking-widest text-indigo-400 font-semibold">Dominio Integral</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">Experiencia Full Stack</h2>
+        <p class="text-slate-400 text-sm mt-2">
+          De la concepción visual de la interfaz al corazón de la base de datos.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Frontend Card -->
+        <div class="glass-panel rounded-2xl p-6 sm:p-7 flex flex-col justify-between group hover:border-cyan-500/40">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 flex items-center justify-center mb-5">
+              <i data-lucide="layout" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Frontend</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Construcción de interfaces modernas, reactivas e interactivas. Especial énfasis en modo oscuro, estilos <em>Dark Glassmorphism</em>, diseño responsivo y rendimiento de renderizado.
+            </p>
+            <div class="space-y-2 text-xs text-slate-400">
+              <div class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-cyan-400"></i>
+                <span>React 18 & Vite (SPAs escalables)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-cyan-400"></i>
+                <span>JavaScript moderno (ES6+) y TypeScript</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-cyan-400"></i>
+                <span>HTML5 semántico, Tailwind CSS y CSS Grid/Flexbox</span>
+              </div>
+            </div>
+          </div>
+          <div class="pt-5 border-t border-white/5 mt-6">
+            <span class="text-[11px] font-mono text-cyan-400 font-semibold">UI / UX • React • Vite • Tailwind</span>
+          </div>
+        </div>
+
+        <!-- Backend Card -->
+        <div class="glass-panel rounded-2xl p-6 sm:p-7 flex flex-col justify-between group hover:border-indigo-500/40">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center mb-5">
+              <i data-lucide="server" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Backend</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Desarrollo de servidores eficientes, APIs RESTful modulares, solvers matemáticos y scripts de automatización con manejo seguro de sesiones y peticiones.
+            </p>
+            <div class="space-y-2 text-xs text-slate-400">
+              <div class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-indigo-400"></i>
+                <span>Python & Flask (APIs, Serverless, Vercel)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-indigo-400"></i>
+                <span>C++ & C# (Lógica compilada y algoritmos)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-indigo-400"></i>
+                <span>Java & Ruby (Estructuras y programación orientada a objetos)</span>
+              </div>
+            </div>
+          </div>
+          <div class="pt-5 border-t border-white/5 mt-6">
+            <span class="text-[11px] font-mono text-indigo-400 font-semibold">Python • Flask • C++ • C# • Java</span>
+          </div>
+        </div>
+
+        <!-- Databases Card -->
+        <div class="glass-panel rounded-2xl p-6 sm:p-7 flex flex-col justify-between group hover:border-emerald-500/40">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center mb-5">
+              <i data-lucide="database" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Bases de Datos</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Modelado relacional, persistencia híbrida (local y cloud), optimización de queries SQL, integridad referencial y sincronización en tiempo real.
+            </p>
+            <div class="space-y-2 text-xs text-slate-400">
+              <div class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                <span>PostgreSQL (Local y Cloud en Supabase)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                <span>MariaDB & MySQL gestionados vía phpMyAdmin</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                <span>SQLite (Bases de datos embebidas ligeras)</span>
+              </div>
+            </div>
+          </div>
+          <div class="pt-5 border-t border-white/5 mt-6">
+            <span class="text-[11px] font-mono text-emerald-400 font-semibold">PostgreSQL • MariaDB • phpMyAdmin • Supabase</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: LENGUAJES Y BASES DE DATOS -->
+    <section id="habilidades" class="py-6">
+      
+      <!-- Lenguajes de Programación -->
+      <div class="mb-14">
+        <div class="flex items-center justify-between mb-8">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-cyan-400 font-semibold">Stack Principal</span>
+            <h2 class="text-3xl font-extrabold text-white mt-1">Lenguajes de Programación</h2>
+          </div>
+          <span class="text-xs font-mono text-slate-400 hidden sm:inline">Experiencia multidisciplinaria</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          {% for lang in data.languages %}
+          <div class="glass-panel rounded-2xl p-5 hover:scale-[1.02] transition-transform">
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-slate-200 lang-icon-badge" data-icon-color="{{ lang.color }}">
+                <i data-lucide="{{ lang.icon }}" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10">
+                {{ lang.level }}
+              </span>
+            </div>
+            <h4 class="text-base font-bold text-white">{{ lang.name }}</h4>
+            <p class="text-xs text-slate-400 mt-1">{{ lang.category }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Bases de Datos -->
+      <div>
+        <div class="flex items-center justify-between mb-8">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-semibold">Almacenamiento & Modelado</span>
+            <h2 class="text-3xl font-extrabold text-white mt-1">Bases de Datos & Herramientas</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {% for db in data.databases %}
+          <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-emerald-500 hover:border-l-cyan-400 transition-colors">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="database" class="w-4 h-4 text-emerald-400"></i>
+                {{ db.name }}
+              </h4>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                {{ db.badge }}
+              </span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">{{ db.desc }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SECTION 5: PROYECTOS REALES DE TUS REPOSITORIOS (LINKS BONITOS) -->
+    <section id="proyectos" class="py-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-indigo-400 font-semibold">Repositorios en GitHub</span>
+          <h2 class="text-3xl font-extrabold text-white mt-1">Lo Que He Desarrollado</h2>
+          <p class="text-slate-400 text-sm mt-1 max-w-xl">
+            Proyectos reales construidos con arquitectura limpia, código abierto y listos para inspeccionar directamente en GitHub.
+          </p>
+        </div>
+
+        <a href="https://github.com/gonzaloap1?tab=repositories" target="_blank" rel="noopener noreferrer" 
+           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 font-semibold text-xs transition-all hover:text-white">
+          <i data-lucide="git-branch" class="w-4 h-4 text-cyan-400"></i>
+          <span>Ver todos los repositorios en GitHub</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {% for project in data.projects %}
+        <article class="glass-panel glow-border rounded-3xl p-7 flex flex-col justify-between group hover:-translate-y-1 transition-all">
+          <div>
+            <!-- Header Card -->
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-mono px-3 py-1 rounded-full bg-white/5 text-cyan-300 border border-white/10">
+                {{ project.category }}
+              </span>
+              <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" 
+                 class="p-2.5 rounded-xl bg-white/5 hover:bg-indigo-600/30 border border-white/10 hover:border-indigo-400 text-slate-300 hover:text-white transition-all shadow-sm"
+                 title="Abrir repositorio en GitHub">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Project Title -->
+            <h3 class="text-2xl font-extrabold text-white group-hover:text-cyan-300 transition-colors">
+              {{ project.title }}
+            </h3>
+
+            <p class="text-xs font-mono text-indigo-300 mt-1 mb-3">
+              {{ project.tagline }}
+            </p>
+
+            <p class="text-sm text-slate-300 leading-relaxed">
+              {{ project.description }}
+            </p>
+
+            <!-- Key Highlights -->
+            <div class="mt-4 pt-3 border-t border-white/5 space-y-1.5 text-xs text-slate-400">
+              {% for h in project.highlights %}
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0"></i>
+                <span>{{ h }}</span>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Footer Tech Badges and Nice Action Link -->
+          <div class="pt-6 border-t border-white/5 mt-6">
+            <!-- Tech badges -->
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              {% for tech in project.tech_stack %}
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-900/80 text-slate-300 border border-slate-800">
+                {{ tech }}
+              </span>
+              {% endfor %}
+            </div>
+
+            <!-- Beautiful Repo Action Link -->
+            <div class="flex items-center justify-between">
+              <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" 
+                 class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/40 border border-indigo-500/30 text-indigo-300 text-xs font-semibold transition-all group-hover:border-cyan-400">
+                <i data-lucide="code-2" class="w-4 h-4"></i>
+                <span>Explorar código fuente</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-80"></i>
+              </a>
+
+              <span class="text-[11px] font-mono text-slate-500 hidden sm:inline">
+                github.com/gonzaloap1/...
+              </span>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- SECTION 6: CONTACTO -->
+    <section id="contacto" class="py-12 border-t border-white/5">
+      <div class="max-w-3xl mx-auto text-center space-y-6">
+        <span class="text-xs font-mono uppercase tracking-widest text-cyan-400 font-semibold">Conexión Directa</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">¿Iniciamos una conversación?</h2>
+        <p class="text-slate-300 text-sm max-w-lg mx-auto">
+          Estoy disponible para desarrollo de software full stack, resolución de retos algorítmicos o incorporación a nuevos proyectos.
+        </p>
+
+        <!-- Interactive Contact Form & Info -->
+        <div class="glass-panel glow-border rounded-3xl p-8 text-left space-y-6">
+          <form id="contact-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-mono text-slate-400 mb-1">Tu Nombre</label>
+                <input type="text" id="contact-name" required placeholder="Ej: Carlos Mendoza" 
+                       class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-white text-sm focus:outline-none focus:border-cyan-400 transition-colors">
+              </div>
+              <div>
+                <label class="block text-xs font-mono text-slate-400 mb-1">Tu Correo Electrónico</label>
+                <input type="email" id="contact-email" required placeholder="tu@email.com" 
+                       class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-white text-sm focus:outline-none focus:border-cyan-400 transition-colors">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1">Mensaje o Propuesta</label>
+              <textarea id="contact-message" rows="3" required placeholder="Cuéntame sobre tu proyecto o idea..." 
+                        class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-white text-sm focus:outline-none focus:border-cyan-400 transition-colors"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+              <button type="submit" id="submit-btn" 
+                      class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:opacity-90 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20 transition-all">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span id="submit-btn-text">Enviar Mensaje</span>
+              </button>
+
+              <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
+                <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+                <span>Respuesta directa y garantizada</span>
+              </div>
+            </div>
+
+            <div id="form-feedback" class="hidden p-3 rounded-xl text-xs font-mono"></div>
+          </form>
+
+          <div class="pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-3">
+              <i data-lucide="mail" class="w-4 h-4 text-indigo-400"></i>
+              <span class="text-slate-300 font-mono" id="email-address">{{ data.profile.email }}</span>
+            </div>
+            <button id="copy-email-btn" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors flex items-center gap-1.5 font-mono">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span id="copy-btn-label">Copiar Correo</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/5 bg-[#080a11] py-8 text-center text-xs text-slate-500 mt-20">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2 font-mono">
+        <span class="text-slate-400">Gonzalo Pérez</span>
+        <span>•</span>
+        <span>Software & Code</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="{{ data.profile.github_url }}" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">GitHub</a>
+        <a href="#proyectos" class="hover:text-cyan-400 transition-colors">Proyectos</a>
+        <a href="#" class="hover:text-cyan-400 transition-colors">Volver arriba ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts optimizados para alto rendimiento en cualquier dispositivo -->
+  <script>
+    // Inicialización segura de iconos Lucide y colores de insignias
+    if (window.lucide && typeof lucide.createIcons === 'function') {
+      lucide.createIcons();
+    }
+    document.querySelectorAll('.lang-icon-badge').forEach(el => {
+      if (el.dataset.iconColor) {
+        el.style.color = el.dataset.iconColor;
+      }
+    });
+
+    // =======================================================
+    // 1. CANVAS TECH: Lluvia de Código & Partículas Optimizado
+    // =======================================================
+    const canvas = document.getElementById('tech-canvas');
+    const ctx = canvas.getContext('2d', { alpha: true });
+
+    let width = 0;
+    let height = 0;
+    const isMobile = window.innerWidth < 768;
+
+    function resizeCanvas() {
+      const newWidth = window.innerWidth;
+      const newHeight = window.innerHeight;
+      // Solo redimensionar si el cambio es significativo (evita lag en scroll móvil)
+      if (Math.abs(newWidth - width) > 10 || Math.abs(newHeight - height) > 80) {
+        width = canvas.width = newWidth;
+        height = canvas.height = newHeight;
+      }
+    }
+    resizeCanvas();
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resizeCanvas, 150);
+    }, { passive: true });
+
+    const tokens = ['C++', 'Python', 'React', 'Java', 'JS', 'TS', 'C#', 'SQL', 'PostgreSQL', 'MariaDB', 'Supabase', '01', '10', 'def', 'class', 'SELECT', 'WHERE', 'lambda', 'async', 'Simplex'];
+    const particles = [];
+    // Menor cantidad de partículas en móvil para 60 FPS garantizados
+    const count = isMobile ? 22 : 42;
+
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * (width || window.innerWidth),
+        y: Math.random() * (height || window.innerHeight),
+        vx: (Math.random() - 0.5) * (isMobile ? 0.35 : 0.45),
+        vy: (Math.random() - 0.5) * (isMobile ? 0.35 : 0.45),
+        text: tokens[Math.floor(Math.random() * tokens.length)],
+        size: isMobile ? 11 : (10 + Math.random() * 4),
+        alpha: 0.16 + Math.random() * 0.22,
+        color: ['#06b6d4', '#6366f1', '#8b5cf6', '#10b981'][Math.floor(Math.random() * 4)]
+      });
+    }
+
+    // =======================================================
+    // 2. COHETES VOLANDO EN EL FONDO (Rockets)
+    // =======================================================
+    const activeRockets = [];
+
+    function spawnRocket(startX, startY, angleDeg, speed) {
+      const angleRad = (angleDeg * Math.PI) / 180;
+      activeRockets.push({
+        x: startX !== undefined ? startX : -80,
+        y: startY !== undefined ? startY : (height || window.innerHeight) * 0.7 + Math.random() * ((height || window.innerHeight) * 0.3),
+        vx: Math.cos(angleRad) * (speed || (4 + Math.random() * 3)),
+        vy: Math.sin(angleRad) * (speed || (4 + Math.random() * 3)),
+        angle: angleDeg,
+        trail: [],
+        size: isMobile ? 18 : (20 + Math.random() * 6)
+      });
+    }
+
+    // Cohete inicial
+    spawnRocket(-50, (height || window.innerHeight) * 0.8, -40, 5);
+
+    // Lanzar cohetes periódicamente
+    let rocketInterval = setInterval(() => {
+      if (!document.hidden && activeRockets.length < 2 && Math.random() > 0.35) {
+        spawnRocket(-60, (height || window.innerHeight) * (0.6 + Math.random() * 0.4), -35 - Math.random() * 20, 5 + Math.random() * 2.5);
+      }
+    }, 5500);
+
+    const launchRocketBtn = document.getElementById('launch-rocket-btn');
+    if (launchRocketBtn) {
+      launchRocketBtn.addEventListener('click', () => {
+        spawnRocket(-50, (height || window.innerHeight) * 0.85, -45, 7.5);
+        triggerCompanionMessage('¡Despegando! 🚀✨ Buen viaje a las estrellas');
+      });
+    }
+
+    // =======================================================
+    // 3. LOOP DE RENDER UNIFICADO Y OPTIMIZADO (60 FPS)
+    // =======================================================
+    const MAX_DIST_SQ = 130 * 130; // Evita Math.sqrt innecesarios
+    let isRunning = true;
+
+    document.addEventListener('visibilitychange', () => {
+      isRunning = !document.hidden;
+      if (isRunning) requestAnimationFrame(renderLoop);
+    });
+
+    function renderLoop() {
+      if (!isRunning) return;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Renderizar líneas con distancia al cuadrado (súper rápido)
+      for (let i = 0; i < count; i++) {
+        const p1 = particles[i];
+        for (let j = i + 1; j < count; j++) {
+          const p2 = particles[j];
+          const dx = p1.x - p2.x;
+          const dy = p1.y - p2.y;
+          const distSq = dx * dx + dy * dy;
+
+          if (distSq < MAX_DIST_SQ) {
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(99, 102, 241, ${0.12 * (1 - distSq / MAX_DIST_SQ)})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Renderizar tokens flotantes
+      ctx.font = '12px "JetBrains Mono", monospace';
+      for (let i = 0; i < count; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < -60) p.x = width + 60;
+        if (p.x > width + 60) p.x = -60;
+        if (p.y < -60) p.y = height + 60;
+        if (p.y > height + 60) p.y = -60;
+
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
+        ctx.fillText(p.text, p.x, p.y);
+      }
+
+      // Renderizar cohetes y estelas
+      for (let i = activeRockets.length - 1; i >= 0; i--) {
+        const r = activeRockets[i];
+        r.x += r.vx;
+        r.y += r.vy;
+
+        r.trail.push({ x: r.x, y: r.y, alpha: 0.75, radius: 4 });
+        if (r.trail.length > (isMobile ? 12 : 18)) r.trail.shift();
+
+        // Estela optimizada
+        for (let tIdx = 0; tIdx < r.trail.length; tIdx++) {
+          const t = r.trail[tIdx];
+          t.alpha -= 0.04;
+          if (t.alpha > 0) {
+            ctx.beginPath();
+            ctx.arc(t.x, t.y, t.radius * (tIdx / r.trail.length), 0, Math.PI * 2);
+            ctx.fillStyle = tIdx > 10 ? '#38bdf8' : (tIdx > 5 ? '#f59e0b' : '#ef4444');
+            ctx.globalAlpha = Math.max(0, t.alpha);
+            ctx.fill();
+          }
+        }
+
+        // Dibujar cohete
+        ctx.save();
+        ctx.translate(r.x, r.y);
+        ctx.rotate((r.angle * Math.PI) / 180 + Math.PI / 4);
+        ctx.globalAlpha = 1.0;
+        ctx.font = `${r.size}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🚀', 0, 0);
+        ctx.restore();
+
+        // Eliminar cohete fuera de pantalla
+        if (r.x > width + 100 || r.y < -100) {
+          activeRockets.splice(i, 1);
+        }
+      }
+
+      ctx.globalAlpha = 1.0;
+      requestAnimationFrame(renderLoop);
+    }
+    renderLoop();
+
+    // =======================================================
+    // 4. MINI INFORMÁTICO: Mascota Voladora Interactiva
+    // =======================================================
+    const companion = document.getElementById('mini-dev-companion');
+    const companionAvatar = document.getElementById('companion-avatar');
+    const bubble = document.getElementById('companion-bubble');
+
+    let mouseX = window.innerWidth * (isMobile ? 0.75 : 0.85);
+    let mouseY = window.innerHeight * (isMobile ? 0.55 : 0.35);
+    let compX = mouseX;
+    let compY = mouseY;
+    let bubbleTimeout = null;
+    let hoverAngle = 0;
+
+    // Control de ratón continuo y ágil
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    }, { passive: true });
+
+    // Cuando el usuario hace scroll, el mini informático reacciona y vuela para acompañar
+    window.addEventListener('scroll', () => {
+      hoverAngle += 0.15;
+    }, { passive: true });
+
+    // Control táctil ágil en móviles y tablets
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches[0]) {
+        mouseX = e.touches[0].clientX;
+        mouseY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches[0]) {
+        mouseX = e.touches[0].clientX;
+        mouseY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    function updateCompanion() {
+      if (!isRunning) {
+        requestAnimationFrame(updateCompanion);
+        return;
+      }
+
+      // Animación continua de vuelo senoidal con propulsión
+      hoverAngle += 0.045;
+      const hoverOffsetY = Math.sin(hoverAngle) * (isMobile ? 5 : 8);
+      const hoverOffsetX = Math.cos(hoverAngle * 0.7) * (isMobile ? 3 : 5);
+
+      const targetX = mouseX + (isMobile ? 15 : 28) + hoverOffsetX;
+      const targetY = mouseY - (isMobile ? 65 : 55) + hoverOffsetY;
+
+      // Velocidad de persecución fluida (chasing physics)
+      const prevX = compX;
+      compX += (targetX - compX) * (isMobile ? 0.1 : 0.12);
+      compY += (targetY - compY) * (isMobile ? 0.1 : 0.12);
+
+      // Inclinación dinámica de vuelo: se inclina hacia la dirección donde vuela
+      const deltaX = compX - prevX;
+      const tiltAngle = Math.max(-25, Math.min(25, deltaX * 3.8));
+
+      const screenW = window.innerWidth;
+      const screenH = window.innerHeight;
+      const clampedX = Math.max(8, Math.min(screenW - 85, compX));
+      const clampedY = Math.max(8, Math.min(screenH - 85, compY));
+
+      companion.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px, 0)`;
+
+      if (companionAvatar && !companionAvatar.classList.contains('spin-flip')) {
+        companionAvatar.style.transform = `rotate(${tiltAngle.toFixed(1)}deg)`;
+      }
+
+      requestAnimationFrame(updateCompanion);
+    }
+    updateCompanion();
+
+    const companionQuotes = [
+      "¡Hola! Soy tu mini informático 💻✨",
+      "¡Compilando sin un solo warning! 🚀",
+      "Full Stack: Frontend, Backend y Bases de Datos 🔥",
+      "PostgreSQL + Python = La combinación perfecta ⚡",
+      "¿Viste la calculadora simplex? ¡Pura lógica! 🧮",
+      "Aquí no hace falta Ctrl + Z 😉",
+      "¡Todo el código testeado y listo en GitHub! 🌟",
+      "React 18 + Supabase en tiempo real = Magia 💫"
+    ];
+
+    function triggerCompanionMessage(customText) {
+      if (!bubble) return;
+      clearTimeout(bubbleTimeout);
+      const text = customText || companionQuotes[Math.floor(Math.random() * companionQuotes.length)];
+      bubble.textContent = text;
+      bubble.classList.add('show');
+
+      bubbleTimeout = setTimeout(() => {
+        bubble.classList.remove('show');
+      }, 3500);
+    }
+
+    setTimeout(() => {
+      triggerCompanionMessage("¡Hola! Soy tu asistente informático 🚀");
+    }, 1200);
+
+    if (companionAvatar) {
+      companionAvatar.addEventListener('click', (e) => {
+        e.stopPropagation();
+        companionAvatar.classList.remove('spin-flip');
+        void companionAvatar.offsetWidth; // Forzar reflow
+        companionAvatar.classList.add('spin-flip');
+        triggerCompanionMessage();
+
+        spawnRocket(compX, compY, -40 - Math.random() * 20, 6);
+      });
+    }
+
+    // =======================================================
+    // 5. Utilidades: Copiar Correo & Formulario AJAX
+    // =======================================================
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyLabel = document.getElementById('copy-btn-label');
+    const emailEl = document.getElementById('email-address');
+
+    if (copyBtn && emailEl) {
+      copyBtn.addEventListener('click', () => {
+        const emailStr = emailEl.textContent.trim();
+        navigator.clipboard.writeText(emailStr).then(() => {
+          if (copyLabel) copyLabel.textContent = '¡Copiado!';
+          copyBtn.classList.add('text-emerald-400');
+          triggerCompanionMessage('¡Correo copiado al portapapeles! 📬');
+          setTimeout(() => {
+            if (copyLabel) copyLabel.textContent = 'Copiar Correo';
+            copyBtn.classList.remove('text-emerald-400');
+          }, 2000);
+        }).catch(() => {
+          triggerCompanionMessage(emailStr);
+        });
+      });
+    }
+
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('form-feedback');
+    const submitBtn = document.getElementById('submit-btn');
+    const submitBtnText = document.getElementById('submit-btn-text');
+
+    if (contactForm) {
+      contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (submitBtn) submitBtn.disabled = true;
+        if (submitBtnText) submitBtnText.textContent = 'Enviando...';
+
+        const nameInput = document.getElementById('contact-name');
+        const emailInput = document.getElementById('contact-email');
+        const msgInput = document.getElementById('contact-message');
+
+        const payload = {
+          name: nameInput ? nameInput.value : '',
+          email: emailInput ? emailInput.value : '',
+          message: msgInput ? msgInput.value : ''
+        };
+
+        try {
+          const res = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (formFeedback) {
+            formFeedback.className = 'p-3 rounded-xl text-xs font-mono bg-emerald-500/10 border border-emerald-500/30 text-emerald-300';
+            formFeedback.textContent = data.message || 'Mensaje enviado correctamente.';
+            formFeedback.classList.remove('hidden');
+          }
+          triggerCompanionMessage('¡Mensaje enviado con éxito! 🎉');
+          contactForm.reset();
+        } catch (err) {
+          if (formFeedback) {
+            formFeedback.className = 'p-3 rounded-xl text-xs font-mono bg-rose-500/10 border border-rose-500/30 text-rose-300';
+            formFeedback.textContent = 'Error de conexión. Puedes escribir directamente al correo.';
+            formFeedback.classList.remove('hidden');
+          }
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+          if (submitBtnText) submitBtnText.textContent = 'Enviar Mensaje';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
